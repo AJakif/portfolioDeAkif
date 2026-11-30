@@ -4,6 +4,16 @@
   margin-top: var(--space-6);
 }
 
+.work-page__upcoming {
+  margin-top: var(--space-7);
+}
+
+.work-page__upcoming-title {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.6vw, 1.4rem);
+}
+
 .work-page__story {
   max-width: 1024px;
   padding-top: clamp(22px, 5vw, 56px);

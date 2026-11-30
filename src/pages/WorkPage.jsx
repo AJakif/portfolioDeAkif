@@ -1,8 +1,9 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 
-import { getProjectById, projects } from '../data/projects.js';
+import { getProjectById, projects, upcomingProjects } from '../data/projects.js';
 import ProjectDetail from '../components/work/ProjectDetail.jsx';
 import ProjectList from '../components/work/ProjectList.jsx';
+import UpcomingList from '../components/work/UpcomingList.jsx';
 import ViewHeader from '../components/ui/ViewHeader.jsx';
 import './WorkPage.css';
 
@@ -21,6 +22,12 @@ export default function WorkPage() {
         <div className="work-page__projects">
           <ProjectList projects={projects} />
         </div>
+        {upcomingProjects.length > 0 && (
+          <div className="work-page__upcoming">
+            <h2 className="work-page__upcoming-title">Upcoming</h2>
+            <UpcomingList projects={upcomingProjects} />
+          </div>
+        )}
       </div>
     );
   }

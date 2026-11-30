@@ -230,6 +230,22 @@ export const projects = [
 ];
 
 /**
+ * upcomingProjects — a lightweight list of what's next, shown below the
+ * main project cards. Just a name and a short description, no detail page.
+ *
+ * TO ADD ONE: copy an object below and fill in `name` and `description`.
+ * `url` is optional (links out, e.g. to a GitHub repo).
+ */
+export const upcomingProjects = [
+  {
+    name: 'OmniConnect',
+    description:
+      'An open-source connector platform that plugs Google Drive, Gmail, Teams, Outlook, OneDrive, Slack, and Discord into one API, with an AI-agent (MCP) layer built in.',
+    url: 'https://github.com/AJakif/omniconnect',
+  },
+];
+
+/**
  * Find one project by its id.
  * Returns `undefined` when no project has that id, so always check the result.
  *
