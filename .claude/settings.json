@@ -5,7 +5,9 @@
       "ClaudeInChromeDomain(github.com)",
       "ClaudeInChromeDomain(www.name.com)",
       "mcp__claude-in-chrome__tabs_create_mcp",
-      "ClaudeInChromeDomain(localhost:5174)"
+      "ClaudeInChromeDomain(localhost:5174)",
+      "ClaudeInChromeDomain(www.ajakif.dev)",
+      "ClaudeInChromeDomain(localhost:4321)"
     ]
   }
 }
