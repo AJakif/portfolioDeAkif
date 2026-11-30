@@ -6,7 +6,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
 
-  // './' makes every asset path relative, so the built site works
-  // from any folder on any static host (GitHub Pages, Netlify, Vercel...).
-  base: './',
+  // Absolute paths, so assets resolve the same from any URL depth
+  // (e.g. /work) now that the router uses real paths instead of '#'.
+  base: '/',
 });

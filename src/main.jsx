@@ -8,7 +8,7 @@
  */
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { HashRouter } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 
 import './styles/tokens.css'; // colors, fonts, spacing (must come first)
 import './styles/global.css'; // base styles shared by every page
@@ -19,14 +19,13 @@ import App from './App.jsx';
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     {/*
-      HashRouter keeps the current page after a "#" in the URL
-      (for example  mysite.com/#/work/querio ).
-      We use it because it works on every static host with zero server setup.
-      If your host supports URL rewrites, you can swap this for BrowserRouter
-      to get clean URLs without the "#".
+      BrowserRouter gives clean URLs (mysite.com/work) instead of a "#".
+      GitHub Pages has no server-side rewrites, so a direct visit to
+      /work would 404 without help — public/404.html redirects it back
+      to index.html, and the script below restores the real path.
     */}
-    <HashRouter>
+    <BrowserRouter>
       <App />
-    </HashRouter>
+    </BrowserRouter>
   </React.StrictMode>
 );
