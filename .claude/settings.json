@@ -1,7 +1,11 @@
 {
   "permissions": {
     "allow": [
-      "ClaudeInChromeDomain(localhost:5179)"
+      "ClaudeInChromeDomain(localhost:5179)",
+      "ClaudeInChromeDomain(github.com)",
+      "ClaudeInChromeDomain(www.name.com)",
+      "mcp__claude-in-chrome__tabs_create_mcp",
+      "ClaudeInChromeDomain(localhost:5174)"
     ]
   }
 }
