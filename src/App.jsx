@@ -5,6 +5,9 @@
  *   1. Create the page in src/pages/ (copy AboutPage.jsx as a starting point).
  *   2. Add a <Route> for it below.
  *   3. Add a menu entry in src/data/navigation.js.
+ *   4. Add it to `staticPages` in src/data/seo.js (title + description).
+ *      Without this it gets no HTML file of its own, so search engines
+ *      see a 404, and it is left out of sitemap.xml and llms.txt.
  */
 import { Navigate, Route, Routes } from 'react-router-dom';
 
