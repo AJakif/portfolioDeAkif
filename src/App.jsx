@@ -11,6 +11,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/layout/Layout.jsx';
 import ViewWipe from './components/layout/ViewWipe.jsx';
 import usePageWipe from './hooks/usePageWipe.js';
+import useDocumentMeta from './hooks/useDocumentMeta.js';
 
 import HomePage from './pages/HomePage.jsx';
 import WorkPage from './pages/WorkPage.jsx';
@@ -25,6 +26,9 @@ export default function App() {
   // During a page change, the old page stays on screen until the wipe
   // panel covers it; only then does displayLocation move to the new URL.
   const { displayLocation, wipeCount } = usePageWipe();
+
+  // Tab title and search metadata for the page on screen (src/data/seo.js).
+  useDocumentMeta(displayLocation.pathname);
 
   return (
     <>

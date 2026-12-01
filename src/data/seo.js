@@ -1,0 +1,99 @@
+/**
+ * seo.js — the title and description of every page, for search engines.
+ *
+ * This one list drives three things:
+ *   1. The browser tab title while someone browses the site
+ *      (src/hooks/useDocumentMeta.js).
+ *   2. A real HTML file per page at build time, so Google sees each
+ *      page with its own title, description and preview card
+ *      (scripts/seo-plugin.js).
+ *   3. sitemap.xml, robots.txt and llms.txt (also scripts/seo-plugin.js).
+ *
+ * Project pages (/work/<id>) are added automatically from projects.js.
+ * When you add a new page to src/App.jsx, add it to `staticPages` too.
+ */
+import { projects } from './projects.js';
+
+export const SITE_URL = 'https://ajakif.dev';
+export const SITE_NAME = 'Ahmed Jahin Akif Portfolio';
+
+/** Used when a page has no description of its own. */
+export const DEFAULT_DESCRIPTION =
+  'Ahmed Jahin Akif is an AI and full-stack engineer in Dhaka who builds AI features, web apps, and the cloud services that keep them running.';
+
+/**
+ *   path        : the URL path
+ *   title       : browser tab and search result title
+ *   description : the snippet under the title in search results
+ *   canonical   : (optional) the main URL, when this page is an alias of another
+ *   sitemap     : false = keep out of sitemap.xml (e.g. redirects)
+ */
+const staticPages = [
+  {
+    path: '/',
+    title: 'Ahmed Jahin Akif — AI & Full-Stack Engineer',
+    description: DEFAULT_DESCRIPTION,
+  },
+  {
+    path: '/work',
+    title: 'Work — Ahmed Jahin Akif',
+    description:
+      'AI and full-stack projects by Ahmed Jahin Akif: Hire-a-Mind, ELX Chatbot, Querio and Pencil, with what each does and what he built.',
+  },
+  {
+    path: '/background',
+    title: 'Experience — Ahmed Jahin Akif',
+    description: 'Work history, skills and education of Ahmed Jahin Akif, AI and full-stack engineer.',
+    canonical: '/background/experience',
+    sitemap: false,
+  },
+  {
+    path: '/background/experience',
+    title: 'Work History — Ahmed Jahin Akif',
+    description:
+      'Ahmed Jahin Akif’s work history: AI Engineer at Inument, Software Engineer at Echologyx, plus talks, leadership and volunteering.',
+  },
+  {
+    path: '/background/skills',
+    title: 'Skills — Ahmed Jahin Akif',
+    description:
+      'Skills of Ahmed Jahin Akif: AI workflows with LangGraph and MCP, React and FastAPI web apps, search and retrieval, AWS and Terraform, and AI evaluation.',
+  },
+  {
+    path: '/background/education',
+    title: 'Education — Ahmed Jahin Akif',
+    description:
+      'Ahmed Jahin Akif studied Computer Science and Engineering with a Data Science major at AIUB, and is researching Bangla language models.',
+  },
+  {
+    path: '/about',
+    title: 'About — Ahmed Jahin Akif',
+    description:
+      'About Ahmed Jahin Akif: from business web apps and a Mars rover team to AI engineering, plus street photography and pencil sketching.',
+  },
+  {
+    path: '/contact',
+    title: 'Contact — Ahmed Jahin Akif',
+    description:
+      'Get in touch with Ahmed Jahin Akif about an AI or full-stack role, research, a talk, or a photo walk. Based in Dhaka, Bangladesh.',
+  },
+];
+
+const projectPages = projects.map((project) => ({
+  path: `/work/${project.id}`,
+  title: `${project.name} — ${project.kind} | Ahmed Jahin Akif`,
+  description: project.summary,
+}));
+
+/** Every page on the site. */
+export const pages = [...staticPages, ...projectPages];
+
+/** The metadata for a path, falling back to the home page's. */
+export function pageMeta(pathname) {
+  const path = pathname !== '/' ? pathname.replace(/\/+$/, '') : '/';
+  const page = pages.find((p) => p.path === path) || pages[0];
+  return {
+    ...page,
+    url: SITE_URL + (page.canonical || page.path),
+  };
+}

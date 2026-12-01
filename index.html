@@ -5,7 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <!-- Browser tab title and the description search engines show. -->
-    <title>Ahmed Jahin Akif Portfolio</title>
+    <!--
+      The title, description, canonical and og/twitter title+description
+      below are the home page's. The build gives every other page its own
+      copy of this file with its own values (src/data/seo.js).
+    -->
+    <title>Ahmed Jahin Akif — AI & Full-Stack Engineer</title>
     <meta
       name="description"
       content="Ahmed Jahin Akif is an AI and full-stack engineer in Dhaka who builds AI features, web apps, and the cloud services that keep them running."
@@ -43,6 +48,32 @@
     />
     <meta name="twitter:image" content="https://ajakif.dev/og-image.png" />
     <meta name="twitter:image:alt" content="Ahmed Jahin Akif — AI & Full-Stack Engineer" />
+
+    <!--
+      Structured data: tells Google who this site is about, so a search
+      for the name can show a profile panel with the photo and links.
+      Keep sameAs in step with the links in src/data/profile.js.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ahmed Jahin Akif",
+        "alternateName": "Akif",
+        "url": "https://ajakif.dev/",
+        "image": "https://ajakif.dev/akif.jpg",
+        "jobTitle": "AI & Full-Stack Engineer",
+        "worksFor": { "@type": "Organization", "name": "Inument Solution Limited" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "American International University-Bangladesh" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
+        "knowsAbout": ["Artificial intelligence", "Multi-agent systems", "LangGraph", "Retrieval-augmented generation", "Model Context Protocol", "FastAPI", "React", "AWS", "Terraform"],
+        "sameAs": [
+          "https://www.linkedin.com/in/ajakif",
+          "https://github.com/AJakif",
+          "https://www.instagram.com/akfigram/"
+        ]
+      }
+    </script>
 
     <!--
       GitHub Pages has no server-side rewrites. A direct visit to a path

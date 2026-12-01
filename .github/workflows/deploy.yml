@@ -47,3 +47,18 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+      # Tell Bing (and other IndexNow search engines) the pages changed,
+      # so they recrawl now instead of whenever they next pass by.
+      # The key must match public/<key>.txt. A failure here never fails the deploy.
+      - name: Notify IndexNow
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: 4bc4715737d9fbf894ad816d37b05ac2
+        run: |
+          sleep 30
+          urls=$(curl -fsS https://ajakif.dev/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' | sed 's/.*/"&"/' | paste -sd, -)
+          curl -sS -o /dev/null -w "IndexNow response: %{http_code}\n" \
+            -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"ajakif.dev\",\"key\":\"$INDEXNOW_KEY\",\"keyLocation\":\"https://ajakif.dev/$INDEXNOW_KEY.txt\",\"urlList\":[$urls]}"
