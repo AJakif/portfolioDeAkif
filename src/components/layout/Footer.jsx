@@ -15,7 +15,8 @@ export default function Footer() {
         <span>
           {profile.name}, {city}
         </span>
-        <span>{year}</span>
+        {/* Prerendered at build time, so it may lag a day around New Year. */}
+        <span suppressHydrationWarning>{year}</span>
       </div>
     </footer>
   );

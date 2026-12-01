@@ -7,7 +7,7 @@
  *   3. Renders <App /> into the #root div from index.html.
  */
 import React from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 
 import './styles/tokens.css'; // colors, fonts, spacing (must come first)
@@ -16,7 +16,7 @@ import './styles/glitch.css'; // shared text animation for the name and letterin
 
 import App from './App.jsx';
 
-createRoot(document.getElementById('root')).render(
+const app = (
   <React.StrictMode>
     {/*
       BrowserRouter gives clean URLs (mysite.com/work) instead of a "#".
@@ -29,3 +29,17 @@ createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </React.StrictMode>
 );
+
+const container = document.getElementById('root');
+
+// In the built site, each page's HTML already holds that page, rendered at
+// build time (scripts/prerender.js), and data-path says which page it is.
+// If it matches the URL, React takes over that HTML instead of redrawing it.
+// Otherwise (the dev server, or an unknown URL sent here by 404.html),
+// React draws the page from scratch.
+if (container.dataset.path === window.location.pathname.replace(/(.)\/+$/, '$1')) {
+  hydrateRoot(container, app);
+} else {
+  container.textContent = '';
+  createRoot(container).render(app);
+}

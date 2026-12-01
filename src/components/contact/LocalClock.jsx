@@ -15,7 +15,10 @@ export default function LocalClock({ timeZone, label }) {
 
   return (
     <div className="local-clock">
-      <b className="local-clock__time">{time}</b>
+      {/* The prerendered page holds the build time; the browser swaps in the real time. */}
+      <b className="local-clock__time" suppressHydrationWarning>
+        {time}
+      </b>
       <span className="local-clock__label">
         my time right now
         <br />

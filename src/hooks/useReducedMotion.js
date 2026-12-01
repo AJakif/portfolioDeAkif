@@ -1,6 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 const QUERY = '(prefers-reduced-motion: reduce)';
+
+function subscribe(onChange) {
+  // Update live if the visitor changes the setting while the site is open.
+  const media = window.matchMedia(QUERY);
+  media.addEventListener('change', onChange);
+  return () => media.removeEventListener('change', onChange);
+}
+
+const getSnapshot = () => window.matchMedia(QUERY).matches;
+
+// While the pages are prerendered at build time there is no visitor yet,
+// so assume full motion. The browser corrects it right after loading.
+const getServerSnapshot = () => false;
 
 /**
  * useReducedMotion — tells you if the visitor asked their device to
@@ -14,16 +27,5 @@ const QUERY = '(prefers-reduced-motion: reduce)';
  *   if (reducedMotion) { ...show a still version... }
  */
 export default function useReducedMotion() {
-  const [reduced, setReduced] = useState(() => window.matchMedia(QUERY).matches);
-
-  useEffect(() => {
-    const media = window.matchMedia(QUERY);
-    const onChange = () => setReduced(media.matches);
-
-    // Update live if the visitor changes the setting while the site is open.
-    media.addEventListener('change', onChange);
-    return () => media.removeEventListener('change', onChange);
-  }, []);
-
-  return reduced;
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

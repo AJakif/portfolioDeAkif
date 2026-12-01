@@ -50,6 +50,8 @@ function subscribe(listener) {
  *   const [soundOn, setSoundOn] = useSoundEnabled();
  */
 export default function useSoundEnabled() {
-  const on = useSyncExternalStore(subscribe, isSoundEnabled);
+  // The third argument is the value used while pages are prerendered at
+  // build time, where there is no saved choice yet.
+  const on = useSyncExternalStore(subscribe, isSoundEnabled, () => SOUND_ON_BY_DEFAULT);
   return [on, setSoundEnabled];
 }
