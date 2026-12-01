@@ -10,5 +10,5 @@ export const resume = {
   file: '/' + encodeURIComponent('Ahmed_jahin_akif_CV.pdf'),
   downloadName: 'Ahmed-Jahin-Akif-CV-Applied-AI-Engineer.pdf',
   pages: 2,
-  updated: 'Nov 2026', // bump this whenever you replace the PDF
+  updated: 'Dec 2026', // bump this whenever you replace the PDF
 };
