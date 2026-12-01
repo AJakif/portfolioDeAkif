@@ -133,6 +133,28 @@
   left: 24px;
 }
 
+/* 'end': the card lines up with the trigger's right edge. */
+.tooltip--end .tooltip__bubble {
+  left: auto;
+  right: 0;
+  transform: translate(0, 6px);
+}
+
+.tooltip--end.tooltip--below .tooltip__bubble {
+  transform: translate(0, -6px);
+}
+
+.tooltip--end:hover .tooltip__bubble,
+.tooltip--end:focus-within .tooltip__bubble,
+.tooltip--end.tooltip--open .tooltip__bubble {
+  transform: translate(0, 0);
+}
+
+.tooltip--end .tooltip__bubble::after {
+  left: auto;
+  right: 11px; /* under the middle of a ~34px trigger (the margin shifts it 6px) */
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tooltip__bubble {
     transition: none;

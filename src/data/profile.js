@@ -9,6 +9,12 @@ export const profile = {
   shortName: 'Akif', // shown in the top-left corner
   kana: 'アキフ', // "Akif" in katakana (decorative lettering)
   kanaInitial: 'ア', // first katakana character, used as the avatar
+  // Profile photo on the About page (files live in /public).
+  photo: {
+    webp: '/akif.webp',
+    jpg: '/akif.jpg',
+    alt: 'Akif smiling in a striped kurta, standing outdoors among trees',
+  },
   title: 'AI & Full-Stack Engineer',
   location: 'Dhaka, Bangladesh',
   email: 'akifahmedjahin@gmail.com',

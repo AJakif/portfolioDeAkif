@@ -4,6 +4,9 @@
    and a solid inner card on top. The 3px that shows is the "border". */
 .profile-card {
   --tooltip-max-width: calc(100vw - 84px);
+  --sticker-size: 128px;
+  --sticker-lift: 56px; /* how far the photo rises above the card's top edge */
+  position: relative; /* the photo sticker is positioned against this */
   padding: 3px;
   border-radius: var(--radius-lg);
   background: linear-gradient(140deg, var(--peri), var(--apricot));
@@ -18,30 +21,100 @@
   background: var(--panel);
 }
 
-.profile-card__top {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+/* ---- Photo sticker, hanging over the top-right edge ---- */
+
+/* Not rotated itself, so the katakana tooltip inside opens straight. */
+.profile-card__sticker {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--sticker-lift) * -1);
+  right: 22px;
+  width: var(--sticker-size);
+  height: var(--sticker-size);
+}
+
+/* The frame: same gradient as the card border, tilted like a sticker.
+   The outer dark ring cuts it out where it crosses the card's border. */
+.profile-card__photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  border-radius: 26px;
+  background: linear-gradient(140deg, var(--peri), var(--apricot));
+  box-shadow: 0 0 0 5px var(--bg), var(--shadow-pop);
+  transform: rotate(5deg);
+}
+
+.profile-card__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 3px solid var(--panel);
+  border-radius: 23px;
+  object-fit: cover;
+  background: var(--panel-2); /* shows while the image loads */
+  /* Pull the daylight photo toward the midnight palette. */
+  filter: saturate(0.85) contrast(1.05);
+}
+
+/* Night grade: a periwinkle wash from the top-left, a little shade bottom-right. */
+.profile-card__photo::after {
+  content: '';
+  position: absolute;
+  inset: 6px; /* inside the gradient ring and the dark edge */
+  border-radius: 20px;
+  pointer-events: none;
+  background: linear-gradient(160deg, rgba(142, 152, 255, 0.22), transparent 55%, rgba(12, 17, 32, 0.35));
+}
+
+/* The katakana tag stuck on the sticker's bottom-right corner. */
+.profile-card__badge {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  line-height: 0;
 }
 
 .profile-card__avatar {
-  flex: none;
   display: grid;
   place-items: center; /* centers the character */
-  width: 72px;
-  height: 72px;
-  border-radius: 20px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   background: var(--apricot);
   color: var(--on-apricot);
   font-family: var(--font-kana);
-  font-size: 2rem;
-  transform: rotate(-4deg); /* slight tilt */
+  font-size: 1rem;
+  line-height: 1;
+  transform: rotate(-9deg); /* tilts against the sticker */
+  box-shadow: 0 0 0 3px var(--panel);
+}
+
+/* ---- Name and role, kept clear of the sticker ---- */
+
+.profile-card__top {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 76px; /* lines the name up with the bottom of the sticker */
+  padding-right: calc(var(--sticker-size) + 4px);
 }
 
 .profile-card__name {
+  --glitch-amp: 0.6px; /* smaller jumps than the hero, to suit the smaller text */
+  align-self: flex-start; /* keep the glitch box the width of the text */
   font-weight: 800;
-  font-size: 1.2rem;
+  font-size: 1.12rem;
   line-height: 1.2;
+}
+
+/* Offset from the header logo's glitch so they don't fire together. */
+.profile-card__name,
+.profile-card__name::before,
+.profile-card__name::after {
+  animation-delay: -2s;
 }
 
 .profile-card__role {
@@ -67,7 +140,20 @@
   font-weight: 500;
 }
 
+/* Tablets and phones: the card sits under the story, so leave room
+   above it for the part of the sticker that pokes out. */
+@media (max-width: 900px) {
+  .profile-card {
+    margin-top: calc(var(--sticker-lift) + 8px);
+  }
+}
+
 @media (max-width: 640px) {
+  .profile-card {
+    --sticker-size: 112px;
+    --sticker-lift: 48px;
+  }
+
   .profile-card__row {
     grid-template-columns: 92px minmax(0, 1fr);
   }

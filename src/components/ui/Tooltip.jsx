@@ -23,9 +23,10 @@ import './Tooltip.css';
  *   placement  : 'above' (default) or 'below' the trigger.
  *                Use 'below' near the top of the page, where a card
  *                above the word would be cut off.
- *   align      : 'center' (default) or 'start'. 'start' lines the card up
- *                with the left edge of the trigger; use it near the left
- *                edge of the screen.
+ *   align      : 'center' (default), 'start' or 'end'. 'start' lines the card
+ *                up with the left edge of the trigger; use it near the left
+ *                edge of the screen. 'end' lines it up with the right edge;
+ *                use it near the right edge.
  *   plain      : true = no dotted underline (for a trigger that is a shape,
  *                such as the avatar, instead of text)
  *   children   : the trigger itself (the word people hover)
@@ -50,7 +51,12 @@ export default function Tooltip({
   // its own card with aria-describedby (that is how screen readers link them).
   const id = useId();
 
-  const classes = ['tooltip', placement === 'below' && 'tooltip--below', align === 'start' && 'tooltip--start']
+  const classes = [
+    'tooltip',
+    placement === 'below' && 'tooltip--below',
+    align === 'start' && 'tooltip--start',
+    align === 'end' && 'tooltip--end',
+  ]
     .filter(Boolean)
     .join(' ');
 

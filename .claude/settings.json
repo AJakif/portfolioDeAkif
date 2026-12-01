@@ -7,7 +7,10 @@
       "mcp__claude-in-chrome__tabs_create_mcp",
       "ClaudeInChromeDomain(localhost:5174)",
       "ClaudeInChromeDomain(www.ajakif.dev)",
-      "ClaudeInChromeDomain(localhost:4321)"
+      "ClaudeInChromeDomain(localhost:4321)",
+      "ClaudeInChromeDomain(localhost:4317)",
+      "ClaudeInChromeDomain(127.0.0.1:4318)",
+      "ClaudeInChromeDomain(localhost:5173)"
     ]
   }
 }
