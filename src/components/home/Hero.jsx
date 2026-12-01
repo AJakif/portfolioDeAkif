@@ -1,5 +1,6 @@
 import { hero, profile } from '../../data/profile.js';
 import Button from '../ui/Button.jsx';
+import ResumeTerminalLink from '../resume/ResumeTerminalLink.jsx';
 import NetworkCanvas from './NetworkCanvas.jsx';
 import './Hero.css';
 
@@ -9,7 +10,8 @@ import './Hero.css';
  * Layers, from back to front:
  *   1. NetworkCanvas : the animated dots-and-lines background
  *   2. the vertical katakana lettering on the right
- *   3. the text: location, name, role, intro, links
+ *   3. the text: location, name, role, intro, links, and the
+ *      "~/akif $ get resume.pdf" download (ResumeTerminalLink)
  *
  * All text comes from `hero` and `profile` in src/data/profile.js.
  */
@@ -45,6 +47,7 @@ export default function Hero() {
                 {action.label}
               </Button>
             ))}
+            <ResumeTerminalLink />
           </div>
         </div>
       </div>

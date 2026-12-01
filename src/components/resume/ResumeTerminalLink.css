@@ -1,0 +1,98 @@
+/* ResumeTerminalLink — the "~/akif $ get resume.pdf" download link. */
+
+.resume-term {
+  --term-font: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #080c18; /* a shade darker than --bg, like a terminal window */
+  color: var(--text);
+  font-family: var(--term-font);
+  font-size: 0.9rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.resume-term__path {
+  color: var(--peri);
+}
+
+.resume-term__caret {
+  width: 8px;
+  height: 1.1em;
+  background: var(--apricot);
+  animation: resume-term-blink 1s steps(1) infinite;
+}
+
+.resume-term:hover,
+.resume-term:focus-visible {
+  border-color: var(--apricot);
+  color: var(--apricot);
+}
+
+/* On hover the cursor stretches in steps, as if the command is running. */
+.resume-term:hover .resume-term__caret,
+.resume-term:focus-visible .resume-term__caret {
+  animation: resume-term-run 0.5s steps(4) infinite;
+}
+
+@keyframes resume-term-blink {
+  50% { opacity: 0; }
+}
+
+@keyframes resume-term-run {
+  from { width: 8px; }
+  to { width: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-term,
+  .resume-term__caret,
+  .resume-term:hover .resume-term__caret,
+  .resume-term:focus-visible .resume-term__caret {
+    transition: none;
+    animation: none;
+  }
+}
+
+/*
+ * The Contact page version: a full row in ChannelList.
+ * It reuses .resume-term__path and .resume-term__caret from above.
+ */
+.resume-term-row__cmd {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.resume-term-row .resume-term__path,
+.resume-term-row .channel-list__value {
+  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+}
+
+.resume-term-row .resume-term__caret {
+  width: 10px;
+  height: 1.3em;
+}
+
+.resume-term-row:hover .resume-term__caret,
+.resume-term-row:focus-visible .resume-term__caret {
+  animation: resume-term-run 0.5s steps(4) infinite;
+}
+
+.resume-term-row__meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-term-row .resume-term__caret,
+  .resume-term-row:hover .resume-term__caret,
+  .resume-term-row:focus-visible .resume-term__caret {
+    animation: none;
+  }
+}

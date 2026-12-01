@@ -1,11 +1,14 @@
 import { profile } from '../../data/profile.js';
+import { resume } from '../../data/resume.js';
+import '../resume/ResumeTerminalLink.css';
 import BrandIcon from '../ui/BrandIcon.jsx';
 import Button from '../ui/Button.jsx';
 import CopyEmailButton from '../ui/CopyEmailButton.jsx';
 import './ChannelList.css';
 
 /**
- * ChannelList — the ways to get in touch: email first, then each social link.
+ * ChannelList — the ways to get in touch: email first, then the resume
+ * download (file details in src/data/resume.js), then each social link.
  *
  * @param {string} subject Optional email subject line to pre-fill.
  * @param {node} children Optional controls shown below the email actions.
@@ -45,6 +48,25 @@ export default function ChannelList({ subject, children }) {
           </div>
         </div>
         {children}
+      </li>
+
+      {/* Resume row, styled as a shell command to match the Home page link. */}
+      <li className="channel-list__item">
+        <a
+          className="channel-list__row channel-list__row--link resume-term-row"
+          href={resume.file}
+          download={resume.downloadName}
+          aria-label={`Download my resume (PDF, ${resume.pages} pages, updated ${resume.updated})`}
+        >
+          <span className="resume-term-row__cmd" aria-hidden="true">
+            <span className="resume-term__path">~/akif $</span>
+            <span className="channel-list__value">get resume.pdf</span>
+            <span className="resume-term__caret" />
+          </span>
+          <small className="resume-term-row__meta" aria-hidden="true">
+            PDF · {resume.pages} pages · {resume.updated}
+          </small>
+        </a>
       </li>
 
       {/* One row per social link: logo and name. The whole row is clickable. */}
