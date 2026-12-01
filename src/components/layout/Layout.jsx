@@ -4,12 +4,14 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import NetworkCanvas from '../home/NetworkCanvas.jsx';
+import SoundToggle from '../ui/SoundToggle.jsx';
 import { sectionOf } from '../../hooks/usePageWipe.js';
 
 /**
  * Layout — the frame around every page.
  *
- * It renders the header, the current page, and the footer.
+ * It renders the header, the current page, the footer, and the small
+ * sound button floating in the bottom-right corner.
  * Every page except Home also gets a calm animated background
  * (Home has its own, bolder one inside the hero).
  * <Outlet /> is where React Router puts the page for the current URL
@@ -45,6 +47,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <SoundToggle />
     </>
   );
 }

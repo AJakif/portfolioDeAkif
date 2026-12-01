@@ -1,0 +1,63 @@
+/* SoundToggle — small round speaker button floating in the bottom-right corner. */
+
+.sound-toggle {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40; /* same layer as the phone menu, below the page-change wipe (50) */
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  /* See-through, so it stays readable over any page content. */
+  background: var(--panel-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* A larger invisible tap area around the small button. */
+.sound-toggle::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+
+.sound-toggle:hover {
+  color: var(--peri);
+}
+
+/* Sound on: the accent color, so the state is visible at a glance. */
+.sound-toggle[aria-pressed='true'] {
+  color: var(--apricot);
+}
+
+.sound-toggle svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound-toggle__speaker {
+  fill: currentColor;
+}
+
+/* Phones: the menu takes the bottom of the screen (see Dock.css), and the
+   header's right side is empty (Copy email is hidden there). So the button
+   moves to the top-right corner, lined up with the header row and its
+   right edge on the page gutter. */
+@media (max-width: 800px) {
+  .sound-toggle {
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    bottom: auto;
+    right: max(var(--gutter), env(safe-area-inset-right));
+  }
+}

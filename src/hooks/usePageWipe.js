@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import useReducedMotion from './useReducedMotion.js';
+import { isSoundEnabled } from './useSoundEnabled.js';
+import { playWipeSound } from '../lib/wipeSound.js';
 
 /*
  * Wipe timings match the 1.4s sweep in ViewWipe.css.
@@ -25,6 +27,9 @@ export const sectionOf = (pathname) => pathname.split('/')[1] || 'home';
  *                     It lags the real URL by WIPE_COVER_MS during a wipe.
  *   wipeCount       : goes up by one each time a wipe starts
  *                     (ViewWipe uses it to restart its animation).
+ *
+ * Each new wipe also plays its sound (src/lib/wipeSound.js) if the
+ * visitor hasn't turned it off with the speaker button.
  *
  * No wipe (instant swap) when:
  *   - the section stays the same (e.g. tabs inside Background)
@@ -53,6 +58,7 @@ export default function usePageWipe() {
       // A new section: start a wipe and swap once it covers the screen.
       wipeStartedAt.current = performance.now();
       setWipeCount((count) => count + 1);
+      if (isSoundEnabled()) playWipeSound();
       delay = WIPE_COVER_MS;
     }
 
