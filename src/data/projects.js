@@ -230,6 +230,44 @@ export const projects = [
 ];
 
 /**
+ * freelanceProjects — client work, shown in its own section on the Work page.
+ * Same small cards as Upcoming: a name, a short description, and a link out.
+ *
+ * TO ADD ONE: copy an object below and fill in `name` and `description`.
+ * `url` is optional (links out to the live site).
+ * `category` is optional: a short label above the name, e.g. 'Website, end to end'.
+ * `services` is optional: what you provided, shown as tags, e.g. ['Website build', 'Hosting'].
+ * `glance` is optional: a small screenshot pinned to the card's top-right
+ * corner. Put a 640x400 image in /public and give its file name and alt text.
+ */
+export const freelanceProjects = [
+  {
+    name: 'AMG Overseas Services',
+    category: 'Website, end to end',
+    services: ['Website build', 'Domain', 'Hosting'],
+    description:
+      'Website for a study-abroad consultancy in Dhaka, running since 2003. Students can find free counselling, university admission and visa help, and IELTS preparation for Australia, Canada, the UK, the USA and more.',
+    url: 'https://amgosbd.com/',
+    glance: {
+      file: 'amgosbd-glance.webp',
+      alt: 'The AMG Overseas Services home page, with the headline "Next stop: Canada"',
+    },
+  },
+  {
+    name: 'Global Accumulators Limited',
+    category: 'Website, end to end',
+    services: ['Website build', 'Domain', 'Hosting', 'SEO'],
+    description:
+      'Website for a lead-acid battery recycler in Bagerhat, Bangladesh. It explains how used batteries are broken, smelted and refined into high-purity lead, and takes enquiries from buyers.',
+    url: 'https://galgroup.org/',
+    glance: {
+      file: 'galgroup-glance.webp',
+      alt: 'The Global Accumulators Limited home page, with the headline "Spent batteries in. Pure lead out."',
+    },
+  },
+];
+
+/**
  * upcomingProjects — a lightweight list of what's next, shown below the
  * main project cards. Just a name and a short description, no detail page.
  *

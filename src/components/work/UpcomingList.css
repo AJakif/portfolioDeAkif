@@ -1,6 +1,9 @@
 /* UpcomingList — small cards for projects without a story page yet. */
 
 .upcoming-list {
+  --card-pad: clamp(18px, 3vw, 26px);
+  --glance-w: clamp(170px, 24vw, 236px);
+
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
@@ -11,7 +14,7 @@
   flex-direction: column;
   gap: 8px;
   height: 100%;
-  padding: clamp(18px, 3vw, 26px);
+  padding: var(--card-pad);
   border: 1px dashed var(--line);
   border-radius: var(--radius);
   background: transparent;
@@ -19,8 +22,24 @@
   text-decoration: none;
 }
 
+.upcoming-list--solid .upcoming-list__card {
+  border-style: solid;
+}
+
 a.upcoming-list__card:hover {
   border-color: var(--peri);
+}
+
+.upcoming-list__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upcoming-list__category {
+  color: var(--apricot);
+  font-size: 0.92rem;
+  font-weight: 700;
 }
 
 .upcoming-list__name {
@@ -34,8 +53,94 @@ a.upcoming-list__card:hover {
   font-size: 0.98rem;
 }
 
+/* ---- Services: a divider, then one row with an icon per service ---- */
+
+.upcoming-list__services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin: auto 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.upcoming-list__services li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+
+.upcoming-list__icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--peri);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- Glance: a small screenshot pinned over the card's top-right corner ---- */
+
+.upcoming-list__item--glance {
+  padding-top: 34px;
+}
+
+.upcoming-list__item--glance .upcoming-list__card {
+  position: relative;
+}
+
+/*
+ * Only the head sits beside the glance. It is tall enough to clear the
+ * screenshot, so the description and services below can use the full width.
+ */
+.upcoming-list__item--glance .upcoming-list__head {
+  min-height: calc(var(--glance-w) * 0.625 - 34px - var(--card-pad) + 6px);
+  padding-right: calc(var(--glance-w) - 14px);
+}
+
+.upcoming-list__glance {
+  position: absolute;
+  top: -34px;
+  right: -14px;
+  width: var(--glance-w);
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 3px solid var(--panel-2);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.45);
+  transform: rotate(4deg);
+  transition: transform 0.25s ease;
+  pointer-events: none;
+}
+
+a.upcoming-list__card:hover .upcoming-list__glance {
+  transform: rotate(0deg) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upcoming-list__glance {
+    transition: none;
+  }
+}
+
+/* Narrower cards keep the same layout with a smaller screenshot. */
+@media (max-width: 1000px) {
+  .upcoming-list {
+    --glance-w: 160px;
+  }
+}
+
 @media (max-width: 640px) {
   .upcoming-list {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .upcoming-list__services {
+    gap: 10px 18px;
   }
 }

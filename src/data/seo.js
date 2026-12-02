@@ -38,7 +38,7 @@ const staticPages = [
     path: '/work',
     title: 'Work — Ahmed Jahin Akif',
     description:
-      'AI and full-stack projects by Ahmed Jahin Akif: Hire-a-Mind, ELX Chatbot, Querio and Pencil, with what each does and what he built.',
+      'AI and full-stack projects by Ahmed Jahin Akif: Hire-a-Mind, ELX Chatbot, Querio and Pencil, with what each does and what he built, plus freelance client websites.',
   },
   {
     path: '/background',

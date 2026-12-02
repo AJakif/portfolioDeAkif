@@ -31,7 +31,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { SITE_URL, pages } from '../src/data/seo.js';
 import { profile, facts } from '../src/data/profile.js';
-import { projects, upcomingProjects } from '../src/data/projects.js';
+import { freelanceProjects, projects, upcomingProjects } from '../src/data/projects.js';
 import { jobs, talks } from '../src/data/experience.js';
 import { schools, research } from '../src/data/education.js';
 import { skillGroups } from '../src/data/skills.js';
@@ -115,6 +115,9 @@ function llmsTxt() {
     add(`  - Stack: ${project.stack.join(', ')}`);
     (project.links || []).forEach((link) => add(`  - ${link.label}: ${link.url}`));
   });
+  freelanceProjects.forEach((project) =>
+    add(`- ${project.url ? `[${project.name}](${project.url})` : project.name} (freelance${project.services ? `: ${project.services.join(', ')}` : ''}): ${project.description}`)
+  );
   upcomingProjects.forEach((project) =>
     add(`- ${project.url ? `[${project.name}](${project.url})` : project.name} (upcoming): ${project.description}`)
   );
