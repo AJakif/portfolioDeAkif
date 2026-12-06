@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 
 import { mainNav } from '../../data/navigation.js';
 import './Dock.css';
@@ -13,10 +13,20 @@ import './Dock.css';
  * uses to draw the apricot highlight.
  */
 export default function Dock() {
+  const { pathname } = useLocation();
+  const inSection = (section) => pathname === section || pathname.startsWith(`${section}/`);
+
   return (
     <nav className="dock" aria-label="Main menu">
       {mainNav.map((item) => (
-        <NavLink key={item.to} to={item.to} end={item.end} className="dock__link">
+        <NavLink
+          key={item.to}
+          to={item.to}
+          end={item.end}
+          className={({ isActive }) =>
+            `dock__link${(item.section ? inSection(item.section) : isActive) ? ' active' : ''}`
+          }
+        >
           {item.label}
         </NavLink>
       ))}
