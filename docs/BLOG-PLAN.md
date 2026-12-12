@@ -17,7 +17,7 @@ The prototype and portfolio share `src/pages/BlogPage.jsx` and `src/components/b
 ## Publish a post
 
 1. Add an object to `blogs` in `src/data/blogs.js`. Use a unique lowercase, hyphenated `id`. The array controls listing order. Keep unpublished drafts out of this array.
-2. Put media in `public/blog/` and use paths starting with `/blog/`. Supply meaningful image descriptions. A cover is optional.
+2. Put media in `public/blog/` and use paths starting with `/blog/`. Supply meaningful image descriptions. A cover is optional. In the banner, a photo cover (WebP or JPG) fills the frame with rounded corners; an SVG cover is shown whole with its edges faded into the banner.
 3. Run `npm run dev` and check `/blog`, the post, section links, images and mobile layout.
 4. Run `npm run build`. The index and each published post receive prerendered HTML, page metadata, a sitemap entry and a link in `llms.txt`. Publish through the portfolio's normal deployment process.
 
