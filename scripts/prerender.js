@@ -13,9 +13,12 @@
  *                 GitHub Pages serves /about from about.html with a 200
  *                 status; without these files every page except the home
  *                 page answered with 404.html, which search engines skip.
+ *                 Blog posts also get og:type "article", article:* date
+ *                 tags and BlogPosting structured data.
  *
  *   sitemap.xml   The list of pages for search engines. Nothing on the
  *                 site links to it; robots.txt points crawlers at it.
+ *                 Pages with a `modified` date get a <lastmod>.
  *
  *   robots.txt    Lets every crawler in and says where the sitemap is.
  *
@@ -44,6 +47,32 @@ const ssrDir = path.join(root, 'dist-ssr');
 
 const escapeHtml = (text) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/**
+ * Structured data for a blog post, so search results can show its date
+ * and author. The author matches the Person block in index.html.
+ */
+function blogPostingJson(page, url) {
+  const author = { '@type': 'Person', name: 'Ahmed Jahin Akif', url: `${SITE_URL}/` };
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: page.headline,
+    description: page.description,
+    datePublished: page.published,
+    dateModified: page.modified,
+    author,
+    publisher: author,
+    // Google needs a raster image; covers may be SVG, so use the preview card.
+    image: SITE_URL + (page.image?.src || '/og-image.png'),
+    mainEntityOfPage: url,
+    articleSection: page.section,
+    inLanguage: 'en',
+  };
+  // Escape "<" so no post text can close the script tag early.
+  const json = JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
+  return `<script type="application/ld+json">\n${json}\n    </script>`;
+}
 
 /** Fill a copy of the built index.html with one page's metadata and content. */
 function renderPage(template, page, appHtml) {
@@ -82,6 +111,21 @@ function renderPage(template, page, appHtml) {
     );
   }
 
+  // Blog posts are articles: their own og:type, dates and BlogPosting data.
+  if (page.type === 'article') {
+    const articleTags = [
+      '<meta property="og:type" content="article" />',
+      `<meta property="article:published_time" content="${page.published}" />`,
+      `<meta property="article:modified_time" content="${page.modified}" />`,
+      `<meta property="article:author" content="${SITE_URL}/about" />`,
+      `<meta property="article:section" content="${escapeHtml(page.section)}" />`,
+    ].join('\n    ');
+    replacements.push(
+      [/()<meta\s+property="og:type"\s+content="website"\s*\/?>()/, articleTags],
+      [/()<\/head>()/, `${blogPostingJson(page, url)}\n  </head>`]
+    );
+  }
+
   return replacements.reduce((html, [pattern, value]) => {
     if (!pattern.test(html)) throw new Error(`prerender: index.html is missing ${pattern}`);
     // A replacer function, so a "$" in the page content is kept as is.
@@ -92,7 +136,10 @@ function renderPage(template, page, appHtml) {
 function sitemapXml() {
   const urls = pages
     .filter((page) => page.sitemap !== false)
-    .map((page) => `  <url>\n    <loc>${SITE_URL}${page.path}</loc>\n  </url>`)
+    .map((page) => {
+      const lastmod = page.modified ? `\n    <lastmod>${page.modified}</lastmod>` : '';
+      return `  <url>\n    <loc>${SITE_URL}${page.path}</loc>${lastmod}\n  </url>`;
+    })
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }

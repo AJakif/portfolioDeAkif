@@ -6,10 +6,11 @@
  *      (src/hooks/useDocumentMeta.js).
  *   2. A real HTML file per page at build time, so Google sees each
  *      page with its own title, description and preview card
- *      (scripts/seo-plugin.js).
- *   3. sitemap.xml, robots.txt and llms.txt (also scripts/seo-plugin.js).
+ *      (scripts/prerender.js).
+ *   3. sitemap.xml, robots.txt and llms.txt (also scripts/prerender.js).
  *
- * Project pages (/work/<id>) are added automatically from projects.js.
+ * Project pages (/work/<id>) and blog posts (/blog/<id>) are added
+ * automatically from projects.js and blogs.js.
  * When you add a new page to src/App.jsx, add it to `staticPages` too.
  */
 import { projects } from './projects.js';
@@ -28,7 +29,48 @@ export const DEFAULT_DESCRIPTION =
  *   description : the snippet under the title in search results
  *   canonical   : (optional) the main URL, when this page is an alias of another
  *   sitemap     : false = keep out of sitemap.xml (e.g. redirects)
+ *   image       : (optional) { src, alt } preview card replacing the site-wide one
+ *   modified    : (optional) ISO date (YYYY-MM-DD), the sitemap's <lastmod>
+ *
+ * Blog posts also carry, for the article tags and BlogPosting data:
+ *   type        : 'article'
+ *   headline    : the post title on its own
+ *   published   : ISO date of publication
+ *   section     : the post's topic
  */
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/**
+ * A blog date as written in blogs.js ('Dec 13, 2026') turned into an ISO
+ * date ('2026-12-13'). Parsed by hand, so no time zone can shift the day.
+ * Any other format throws, so a typo fails the build instead of shipping.
+ */
+function isoDate(text) {
+  const match = /^([A-Z][a-z]{2}) (\d{1,2}), (\d{4})$/.exec(text || '');
+  const month = match && MONTHS.indexOf(match[1]) + 1;
+  const day = match && Number(match[2]);
+  if (!month || day < 1 || day > 31) {
+    throw new Error(`seo.js: blog date "${text}" must look like "Dec 13, 2026"`);
+  }
+  return `${match[3]}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+const postPages = blogs.map((post) => ({
+  path: `/blog/${post.id}`,
+  title: `${post.title} — Ahmed Jahin Akif`,
+  description: post.intro,
+  // The post's own preview card, when it has one (1200×630 PNG or JPG).
+  image: post.social && { src: post.social, alt: post.cover?.alt || post.title },
+  type: 'article',
+  headline: post.title,
+  published: isoDate(post.date),
+  modified: isoDate(post.updated || post.date),
+  section: post.topic,
+}));
+
+/** The newest post date, for the blog index's <lastmod>. */
+const blogModified = postPages.map((page) => page.modified).sort().at(-1);
+
 const staticPages = [
   {
     path: '/',
@@ -70,6 +112,7 @@ const staticPages = [
     path: '/blog',
     title: 'Blog — Ahmed Jahin Akif',
     description: blogIntro,
+    modified: blogModified,
   },
   {
     path: '/about',
@@ -95,13 +138,7 @@ const projectPages = projects.map((project) => ({
 export const pages = [
   ...staticPages,
   ...projectPages,
-  ...blogs.map((post) => ({
-    path: `/blog/${post.id}`,
-    title: `${post.title} — Ahmed Jahin Akif`,
-    description: post.intro,
-    // The post's own preview card, when it has one (1200×630 PNG or JPG).
-    image: post.social && { src: post.social, alt: post.cover?.alt || post.title },
-  })),
+  ...postPages,
 ];
 
 /** The metadata for a path, falling back to the home page's. */
