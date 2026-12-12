@@ -134,6 +134,8 @@ export const blogs = [
 ];
 
 export const blogIntro = 'Notes on building AI tools, shipping software, and what I learn along the way.';
+/** Where else the posts appear. Shown under the intro on /blog. */
+export const blogElsewhere = { label: 'Also on Medium', url: 'https://medium.com/@akifahmedjahin' };
 export const blogEmpty = {
   title: 'Coming soon',
   message: 'I’m working on my first post.',
