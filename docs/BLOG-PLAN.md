@@ -28,7 +28,7 @@ Object template (replace placeholders before publishing):
   id: 'post-slug',
   title: 'Post title',
   topic: 'Topic',
-  date: 'Publication date',
+  date: 'Dec 13, 2026', // always "Mon D, YYYY"
   intro: 'A short description for the index and search results.',
   cover: { src: '/blog/cover.webp', alt: 'Describe the cover' },
   sections: [
@@ -38,7 +38,9 @@ Object template (replace placeholders before publishing):
 }
 ```
 
-Optional fields: `social` (path to a 1200×630 PNG or JPG used as the link preview on LinkedIn and elsewhere; without it the site-wide image is used), `updated` (display date), `numbered: false` (plain headings), `series` (shared title) and `part` (positive integer starting at 1). Give every part its own unique post ID. Parts are sorted numerically within a series; the chapter navigation appears when two or more parts are published.
+Write `date` and `updated` as a three-letter month, day and year, such as `Dec 13, 2026`. Besides being shown on the page, they become the post's published and modified dates for search engines (article tags, BlogPosting data and the sitemap), and `npm run build` fails on any other format.
+
+Optional fields: `social` (path to a 1200×630 PNG or JPG used as the link preview on LinkedIn and elsewhere; without it the site-wide image is used), `updated` (display date, same format as `date`), `numbered: false` (plain headings), `series` (shared title) and `part` (positive integer starting at 1). Give every part its own unique post ID. Parts are sorted numerically within a series; the chapter navigation appears when two or more parts are published.
 
 ## Blocks
 
