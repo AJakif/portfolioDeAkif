@@ -18,6 +18,7 @@ import useDocumentMeta from './hooks/useDocumentMeta.js';
 
 import HomePage from './pages/HomePage.jsx';
 import WorkPage from './pages/WorkPage.jsx';
+import BlogPage from './pages/BlogPage.jsx';
 import BackgroundPage from './pages/BackgroundPage.jsx';
 import ExperiencePanel from './pages/background/ExperiencePanel.jsx';
 import SkillsPanel from './pages/background/SkillsPanel.jsx';
@@ -53,6 +54,7 @@ export default function App() {
             <Route path="education" element={<EducationPanel />} />
           </Route>
 
+          <Route path="blog/:postId?" element={<BlogPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="contact" element={<ContactPage />} />
 

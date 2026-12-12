@@ -32,6 +32,12 @@
   color: var(--on-apricot);
 }
 
+@media (max-width: 1000px) {
+  .dock__link {
+    padding-inline: 10px;
+  }
+}
+
 /* Phones: the menu floats at the bottom of the screen, like an app tab bar. */
 @media (max-width: 800px) {
   .dock {
@@ -46,18 +52,18 @@
   }
 
   .dock__link {
-    padding: 11px clamp(6px, 2vw, 14px);
+    padding: 11px clamp(5px, 1.6vw, 14px);
     font-size: 0.86rem;
   }
 }
 
-@media (max-width: 320px) {
+@media (max-width: 400px) {
   .dock {
     gap: 0;
   }
 
   .dock__link {
-    padding-inline: 6px;
-    font-size: 0.82rem;
+    padding-inline: 5px;
+    font-size: clamp(0.7rem, 3.36vw, 0.82rem);
   }
 }

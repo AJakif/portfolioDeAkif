@@ -48,6 +48,7 @@ section is the step-by-step checklist.
 | Profile photo | `public/akif.webp`, `public/akif.jpg`, `src/data/profile.js` → `photo` |
 | Jobs and their dates, talks, volunteering | `src/data/experience.js` (dates go in `period`) |
 | Skills | `src/data/skills.js` |
+| Blog posts, intro and empty state | `src/data/blogs.js` · [Blog plan and publishing guide](docs/BLOG-PLAN.md) |
 | Schools and their years, research cards | `src/data/education.js` (years go in `period`) |
 | Recommendations ("What people say") | `src/data/recommendations.js` |
 | Tooltip text for the Japanese lettering | `src/data/profile.js` → `kanaGloss`, `kanaInitialGloss` |

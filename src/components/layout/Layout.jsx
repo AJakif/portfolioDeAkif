@@ -31,9 +31,9 @@ export default function Layout() {
     const lastPath = previousPath.current;
     previousPath.current = pathname;
     const changedSection = sectionOf(lastPath) !== section;
-    const changedProject = section === 'work' && lastPath !== pathname;
+    const changedDetail = (section === 'work' || section === 'blog') && lastPath !== pathname;
 
-    if (changedSection || changedProject) {
+    if (changedSection || changedDetail) {
       window.scrollTo(0, 0);
       mainRef.current.querySelector('h1')?.focus({ preventScroll: true });
     }

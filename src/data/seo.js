@@ -13,6 +13,7 @@
  * When you add a new page to src/App.jsx, add it to `staticPages` too.
  */
 import { projects } from './projects.js';
+import { blogs, blogIntro } from './blogs.js';
 
 export const SITE_URL = 'https://ajakif.dev';
 export const SITE_NAME = 'Ahmed Jahin Akif Portfolio';
@@ -66,6 +67,11 @@ const staticPages = [
       'Ahmed Jahin Akif studied Computer Science and Engineering with a Data Science major at AIUB, and is researching Bangla language models.',
   },
   {
+    path: '/blog',
+    title: 'Blog — Ahmed Jahin Akif',
+    description: blogIntro,
+  },
+  {
     path: '/about',
     title: 'About — Ahmed Jahin Akif',
     description:
@@ -86,7 +92,15 @@ const projectPages = projects.map((project) => ({
 }));
 
 /** Every page on the site. */
-export const pages = [...staticPages, ...projectPages];
+export const pages = [
+  ...staticPages,
+  ...projectPages,
+  ...blogs.map((post) => ({
+    path: `/blog/${post.id}`,
+    title: `${post.title} — Ahmed Jahin Akif`,
+    description: post.intro,
+  })),
+];
 
 /** The metadata for a path, falling back to the home page's. */
 export function pageMeta(pathname) {

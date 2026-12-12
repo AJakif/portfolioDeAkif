@@ -400,10 +400,14 @@ The main menu: a floating pill of links. On screens under 800px it moves to the 
 Items come from `mainNav` in `src/data/navigation.js`: `{ label, to, end?, section? }`. The current page gets `active` (apricot fill, `on-apricot` text).
 
 - `section` keeps an item lit on every page under that path: Experience opens `/background/experience` and stays lit on all three tabs.
-- Five items at most; a sixth will not fit on a phone.
+- Six items including Blog. Use the compact link padding on narrow screens and verify the full menu at 320px.
 - One-word labels.
 
 Source: `src/components/layout/Dock.jsx` and its `.css` file in the React project.
+
+## Blog
+
+The Editorial index features the first published post. When empty, show the centered diamond and “Coming soon” panel. The reader combines the centered editorial masthead with a sticky left outline that collapses below 901px. Use numbered sections by default and omit numbers for essays at the author's discretion. See [the approved blog plan](BLOG-PLAN.md) and [interactive prototype](../prototype/blog.html).
 
 ## FactGrid
 

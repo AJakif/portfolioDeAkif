@@ -15,6 +15,7 @@ export const mainNav = [
   // Links straight to a real page (not the /background redirect), but stays
   // highlighted on all three Background tabs.
   { label: 'Experience', to: '/background/experience', section: '/background' },
+  { label: 'Blog', to: '/blog' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
