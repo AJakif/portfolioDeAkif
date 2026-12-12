@@ -86,8 +86,17 @@ body:has(.blog-page article) .network-canvas--ambient {
   .hero-media .picture {
     height: 100%;
   }
-  .hero-media .picture img,
-  .hero-media .cover {
+  /* Photos fill the frame with rounded corners. */
+  .hero-media .picture {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  /* Drawn (SVG) covers are shown whole and faded into the banner. */
+  .hero-media .picture:has(img[src$='.svg']) {
+    border-radius: 0;
+    background: none;
+  }
+  .hero-media img[src$='.svg'] {
     object-fit: contain;
     /* Fade the artwork's edges into the banner. */
     mask-image:

@@ -12,8 +12,8 @@ export const blogs = [
     numbered: false,
     intro: 'I got bored one weekend, wanted to make a game, and ended up building a studio of AI agents.',
     cover: {
-      src: '/blog/guildforge/cover.svg',
-      alt: 'A forge anvil with a connected team of agents rising from it',
+      src: '/blog/guildforge/cover.webp',
+      alt: 'Four wooden game pawns in a row, shading from dark red to pale yellow',
     },
     social: '/blog/guildforge/social.png',
     sections: [
