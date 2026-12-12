@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.8" fill="#8e98ff" opacity=".22"/>
+    </pattern>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffb27a" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#ffb27a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#141b30"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <ellipse cx="600" cy="385" rx="330" ry="230" fill="url(#glow)"/>
+
+  <!-- Team: who reports to whom -->
+  <g fill="none" stroke="#8e98ff" stroke-width="3">
+    <path d="M600 140L470 215M600 140L730 215M470 215L370 292M470 215L525 297M730 215L675 297M730 215L830 292"/>
+    <path d="M470 215H730M370 292L525 297M675 297L830 292" stroke="#6471a8" stroke-dasharray="3 9"/>
+  </g>
+  <g fill="#0c1120" stroke="#8e98ff" stroke-width="5">
+    <circle cx="470" cy="215" r="26"/>
+    <circle cx="730" cy="215" r="26"/>
+    <circle cx="370" cy="292" r="18"/>
+    <circle cx="525" cy="297" r="18"/>
+    <circle cx="675" cy="297" r="18"/>
+    <circle cx="830" cy="292" r="18"/>
+  </g>
+  <circle cx="600" cy="140" r="34" fill="#ffb27a"/>
+  <circle cx="600" cy="140" r="49" fill="none" stroke="#ffb27a" stroke-width="3" stroke-dasharray="2 11" stroke-linecap="round"/>
+  <g fill="#8e98ff">
+    <circle cx="470" cy="215" r="8"/>
+    <circle cx="730" cy="215" r="8"/>
+  </g>
+
+  <!-- Sparks -->
+  <g stroke="#ffb27a" stroke-width="6" stroke-linecap="round">
+    <path d="M600 372v-34M562 376l-19 -27M638 376l19 -27M530 388l-30 -12M670 388l30 -12"/>
+  </g>
+
+  <!-- Anvil -->
+  <path d="M430 397H745V432Q690 440 668 470H662Q650 492 672 516H528Q550 492 538 470H532Q515 447 470 440Q420 432 385 397Z" fill="#0c1120" stroke="#8e98ff" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M400 397H745" stroke="#ffb27a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M505 516H695L712 548H488Z" fill="#1b2442" stroke="#8e98ff" stroke-width="5" stroke-linejoin="round"/>
+</svg>

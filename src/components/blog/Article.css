@@ -1,6 +1,14 @@
 body:has(.blog-page dialog[open]) {
   overflow: hidden;
 }
+/* Articles are wider than other pages. Header and footer follow so edges align. */
+body:has(.blog-page article) {
+  --page-width: 1360px;
+}
+/* Nothing moves behind the text. `visibility` keeps the canvas sized for other pages. */
+body:has(.blog-page article) .network-canvas--ambient {
+  visibility: hidden;
+}
 .blog-page {
   .byline img {
     width: 40px;
@@ -49,14 +57,43 @@ body:has(.blog-page dialog[open]) {
     height: 100%;
     object-fit: cover;
   }
+  /* Banner: the shadow and clip paint the panel colour edge to edge. */
+  .mast {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 16px 40px;
+    align-items: center;
+    padding: 20px 0 32px;
+    background: var(--panel);
+    box-shadow: 0 0 0 100vmax var(--panel);
+    clip-path: inset(0 -100vmax);
+  }
+  .mast-back {
+    grid-column: 1 / -1;
+    justify-self: start;
+    font-weight: 700;
+  }
+  .mast .share {
+    display: none;
+  }
+  .headline:only-of-type {
+    grid-column: 1 / -1;
+    max-width: 880px;
+  }
   .hero-media {
-    margin-top: 32px;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    height: clamp(220px, 31vw, 390px);
+    aspect-ratio: 40 / 21;
   }
   .hero-media .picture {
     height: 100%;
+  }
+  .hero-media .picture img,
+  .hero-media .cover {
+    object-fit: contain;
+    /* Fade the artwork's edges into the banner. */
+    mask-image:
+      linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+      linear-gradient(transparent, #000 8%, #000 92%, transparent);
+    mask-composite: intersect;
   }
   dialog {
     border: 0;
@@ -82,13 +119,13 @@ body:has(.blog-page dialog[open]) {
   }
   .reading {
     display: grid;
-    grid-template-columns: minmax(260px, 300px) minmax(0, 700px);
-    gap: clamp(32px, 5vw, 64px);
-    margin: 40px auto 0;
-    justify-content: center;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    margin-top: 40px;
   }
   .column {
     min-width: 0;
+    max-width: 900px;
   }
   .outline {
     display: none;
@@ -97,16 +134,17 @@ body:has(.blog-page dialog[open]) {
     position: sticky;
     top: 100px;
     align-self: start;
-    max-height: calc(100vh - 130px);
+    max-height: calc(100vh - 116px);
     overflow: auto;
-    padding: 24px;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background: var(--panel);
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+    /* Room for focus outlines inside the scroll area. */
+    padding: 6px;
+    margin-left: -6px;
   }
   .rail .share {
-    margin: 16px 0;
-    padding-top: 20px;
+    margin: 12px 0;
+    padding-top: 16px;
     border-top: 1px solid var(--line);
   }
   .rail .share-menu {
@@ -129,14 +167,54 @@ body:has(.blog-page dialog[open]) {
   }
   .contents {
     display: grid;
-    gap: 4px;
-    margin-top: 12px;
+    gap: 2px;
+    margin-top: 8px;
   }
   .contents a {
-    padding: 6px 0;
-    color: var(--muted);
+    position: relative;
+    padding: 7px 0;
+    color: var(--text-soft);
     text-decoration: none;
-    font-size: 0.98rem;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  /* Bullets on a connecting line. Numbered posts keep their numbers instead. */
+  .contents a:not(:has(small)) {
+    padding-left: 22px;
+  }
+  .contents a:not(:has(small))::before,
+  .contents a:not(:has(small))::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    transform: translateX(-50%);
+  }
+  .contents a:not(:has(small))::before {
+    z-index: 1;
+    top: calc(7px + 0.72em);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--line-strong);
+    translate: 0 -50%;
+  }
+  .contents a:not(:has(small))::after {
+    top: -2px;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+  .contents a:first-child::after {
+    top: calc(7px + 0.72em);
+  }
+  .contents a:last-child::after {
+    bottom: auto;
+    height: calc(9px + 0.72em);
+  }
+  .contents a[aria-current]:not(:has(small))::before {
+    width: 11px;
+    height: 11px;
+    background: var(--apricot);
   }
   .contents a:hover {
     color: var(--text);
@@ -188,17 +266,12 @@ body:has(.blog-page dialog[open]) {
     color: var(--peri);
   }
 
-  .headline {
-    text-align: center;
-    margin: auto;
-    max-width: 880px;
-  }
-  .byline {
-    justify-content: center;
-  }
   .headline p {
-    margin-inline: auto;
-    text-wrap: balance;
+    text-wrap: pretty;
+  }
+  /* Text stops at a readable width; figures and boxes use the whole column. */
+  .prose section > :is(h2, h3, p, ul, ol:not(.flow)) {
+    max-width: 720px;
   }
   .prose h2 {
     display: flex;
@@ -246,6 +319,16 @@ body:has(.blog-page dialog[open]) {
   }
   .wide .picture img {
     height: auto;
+  }
+  /* A single diagram stays within the window height. Click to enlarge. */
+  .wide .picture:only-of-type img {
+    width: auto;
+    max-width: 100%;
+    max-height: 80vh;
+    margin-inline: auto;
+  }
+  .wide figcaption {
+    text-align: center;
   }
   figcaption {
     font-size: 0.94rem;
@@ -432,10 +515,27 @@ body:has(.blog-page dialog[open]) {
     height: 112px;
     border-radius: var(--radius-sm);
   }
+  @media (max-width: 1000px) {
+    .mast {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   @media (max-width: 900px) {
+    .mast,
+    .reading {
+      max-width: 680px;
+      margin-inline: auto;
+    }
+    .mast .share {
+      display: flex;
+      margin-top: 16px;
+    }
+    .mast .share-menu {
+      right: auto;
+      left: 0;
+    }
     .reading {
       display: block;
-      max-width: 680px;
     }
     .rail {
       display: none;

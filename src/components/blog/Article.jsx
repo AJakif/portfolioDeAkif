@@ -184,11 +184,10 @@ export default function Article({ posts, post, avatar = profile.photo.webp }) {
   return (
     <article>
       <div ref={bar} className="progress" />
-      <div className="actions">
-        <Link to={base}>Back to blog</Link>
-        <Share post={post} />
-      </div>
       <div className="mast">
+        <Link className="mast-back" to={base}>
+          Back to blog
+        </Link>
         <div className="headline">
           <span className="tag">
             ◆ {post.topic}
@@ -202,6 +201,7 @@ export default function Article({ posts, post, avatar = profile.photo.webp }) {
             <BlogMeta post={post} />
             {post.updated && <span className="meta">Updated {post.updated}</span>}
           </div>
+          <Share post={post} />
         </div>
         {(post.cover || post.illustration) && (
           <div className="hero-media">

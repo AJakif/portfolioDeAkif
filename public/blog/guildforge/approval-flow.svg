@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="580" viewBox="0 0 600 580" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" text-anchor="middle">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#8e98ff"/>
+    </marker>
+  </defs>
+  <rect width="600" height="580" rx="18" fill="#141b30"/>
+
+  <g fill="none" stroke="#8e98ff" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M300 74V100H110V158"/>
+    <path d="M300 74V158"/>
+    <path d="M300 100H490V158"/>
+    <path d="M110 240V432H220V458"/>
+    <path d="M300 240V278"/>
+    <path d="M300 332V458"/>
+    <path d="M490 240V432H380V458"/>
+  </g>
+
+  <rect x="180" y="22" width="240" height="52" rx="26" fill="#1b2442" stroke="#6471a8" stroke-width="2"/>
+  <text x="300" y="55" fill="#eef0fb" font-weight="700">Work submitted</text>
+
+  <g fill="#ffb27a" font-weight="700" font-family="ui-monospace, Consolas, monospace">
+    <rect x="80" y="118" width="60" height="26" rx="8" fill="#0c1120"/>
+    <text x="110" y="137">lead</text>
+    <rect x="270" y="118" width="60" height="26" rx="8" fill="#0c1120"/>
+    <text x="300" y="137">both</text>
+    <rect x="456" y="118" width="68" height="26" rx="8" fill="#0c1120"/>
+    <text x="490" y="137">owner</text>
+  </g>
+
+  <g fill="#1b2442" stroke="#6471a8" stroke-width="2">
+    <rect x="30" y="158" width="160" height="82" rx="14"/>
+    <rect x="220" y="158" width="160" height="82" rx="14"/>
+  </g>
+  <g fill="#eef0fb">
+    <text x="110" y="194">Reviewing</text>
+    <text x="110" y="220">agent</text>
+    <text x="300" y="194">Reviewing</text>
+    <text x="300" y="220">agent first</text>
+  </g>
+
+  <g fill="#ffb27a">
+    <rect x="240" y="278" width="120" height="54" rx="27"/>
+    <rect x="430" y="172" width="120" height="54" rx="27"/>
+  </g>
+  <g fill="#141a30" font-weight="700">
+    <text x="300" y="312">then you</text>
+    <text x="490" y="206">you</text>
+  </g>
+
+  <rect x="150" y="458" width="300" height="56" rx="14" fill="#0c1120" stroke="#ffb27a" stroke-width="2.5"/>
+  <text x="300" y="493" fill="#eef0fb" font-weight="700">Approved or rejected</text>
+  <text x="300" y="552" fill="#9ca5c9" font-size="17">Agents never approve their own work.</text>
+</svg>

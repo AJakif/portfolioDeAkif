@@ -94,6 +94,7 @@ These are not in the React project's code. They give future pages a defined look
 | `line-strong` | `#6471a8` | Edges that must be seen: form fields, carousel buttons, the rule under a table header. At least 3:1 on `bg`, `panel` and `panel-2`. |
 | `text` | `#eef0fb` | Main text on `bg`, `panel`, `panel-2` and `panel-glass`. |
 | `muted` | `#9ca5c9` | Secondary text on `bg`, `panel`, `panel-2` and `panel-glass`. |
+| `text-soft` | `#d6daf0` | Long-form reading text in blog articles. Headings and bold stay `text`. |
 | `peri` | `#8e98ff` | Periwinkle. Links, small section labels, the hero role line and hover borders, as text or lines on bg and panel; fill of the selected topic, with on-apricot text. |
 | `apricot` | `#ffb27a` | Apricot, the main accent. Fill of the one primary button and the active menu item, with on-apricot text; as text or marks (diamonds, numbers, tags, the current tab underline) on bg, panel and panel-2. |
 | `apricot-hover` | `#ffc59b` | Hover fill of the primary button, with `on-apricot` text. |
@@ -407,7 +408,7 @@ Source: `src/components/layout/Dock.jsx` and its `.css` file in the React projec
 
 ## Blog
 
-The Editorial index features the first published post. When empty, show the centered diamond and “Coming soon” panel. The reader combines the centered editorial masthead with a sticky left outline that collapses below 901px. Use numbered sections by default and omit numbers for essays at the author's discretion. See [the approved blog plan](BLOG-PLAN.md) and [interactive prototype](../prototype/blog.html).
+The Editorial index features the first published post. When empty, show the centered diamond and “Coming soon” panel. The reader is 1360px wide (header and footer follow), with a full-width banner holding the title and cover, then a slim sticky left outline that collapses below 901px beside a wide text column. For easy reading the moving background is hidden, body text is `text-soft` with lines of up to 720px, and the outline marks each section with a bullet (or its number). Use numbered sections by default and omit numbers for essays at the author's discretion. See [the approved blog plan](BLOG-PLAN.md) and [interactive prototype](../prototype/blog.html).
 
 ## FactGrid
 
