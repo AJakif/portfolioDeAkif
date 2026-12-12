@@ -70,6 +70,18 @@ function renderPage(template, page, appHtml) {
     [/()<div id="root"><\/div>()/, rootDiv],
   ];
 
+  // Pages with their own preview image replace the site-wide one.
+  if (page.image) {
+    const image = escapeHtml(SITE_URL + page.image.src);
+    const alt = escapeHtml(page.image.alt);
+    replacements.push(
+      [/(<meta\s+property="og:image"\s+content=")[^"]*(")/, image],
+      [/(<meta\s+property="og:image:alt"\s+content=")[^"]*(")/, alt],
+      [/(<meta\s+name="twitter:image"\s+content=")[^"]*(")/, image],
+      [/(<meta\s+name="twitter:image:alt"\s+content=")[^"]*(")/, alt]
+    );
+  }
+
   return replacements.reduce((html, [pattern, value]) => {
     if (!pattern.test(html)) throw new Error(`prerender: index.html is missing ${pattern}`);
     // A replacer function, so a "$" in the page content is kept as is.

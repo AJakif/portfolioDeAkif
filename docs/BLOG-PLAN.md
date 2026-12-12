@@ -5,7 +5,7 @@
 - **Navigation:** Home · Work · Experience · Blog · About · Contact. `/blog` and each `/blog/<id>` use the portfolio layout, page wipe, ambient background and mobile dock.
 - **Empty state:** Until the first post is published, show the Blog introduction and “Coming soon” panel. Hide filters, cards and article links.
 - **Index — Editorial (A):** Feature the first post, then show the remaining posts as responsive cards. Show filters when the index has multiple topics. Each series gets one card, pointing to its first entry in display order.
-- **Reader — Classic editorial + Technical journal (A + C):** Center the headline, author, publication and update dates, reading time and optional cover. Keep the outline on the left with apricot section highlighting, sharing and back-to-top controls. At 900px and below use a collapsible outline above the text.
+- **Reader — Classic editorial + Technical journal (A + C):** A full-width banner holds the headline, author, publication and update dates and reading time beside the uncropped optional cover (stacked at 1000px and below). Articles are 1360px wide, header and footer included. A slim outline on the left carries apricot section highlighting, sharing and back-to-top controls, next to a wide text column. At 900px and below use a collapsible outline above the text, with sharing in the banner.
 - **Reading flow:** Support optional numbering, progress, direct section links, expandable series chapters, adjacent articles or parts, and related reading.
 
 ## Preview
@@ -38,7 +38,7 @@ Object template (replace placeholders before publishing):
 }
 ```
 
-Optional fields: `updated` (display date), `numbered: false` (plain headings), `series` (shared title) and `part` (positive integer starting at 1). Give every part its own unique post ID. Parts are sorted numerically within a series; the chapter navigation appears when two or more parts are published.
+Optional fields: `social` (path to a 1200×630 PNG or JPG used as the link preview on LinkedIn and elsewhere; without it the site-wide image is used), `updated` (display date), `numbered: false` (plain headings), `series` (shared title) and `part` (positive integer starting at 1). Give every part its own unique post ID. Parts are sorted numerically within a series; the chapter navigation appears when two or more parts are published.
 
 ## Blocks
 

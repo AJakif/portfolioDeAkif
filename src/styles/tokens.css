@@ -16,6 +16,7 @@
   --line-strong: #6471a8; /* borders that MUST be visible: form fields, tooltips */
   --text: #eef0fb; /* main text */
   --muted: #9ca5c9; /* secondary text */
+  --text-soft: #d6daf0; /* long-form reading text, easier on the eyes than --text */
   --peri: #8e98ff; /* periwinkle: links and secondary highlights */
   --apricot: #ffb27a; /* apricot: the main accent (buttons, active states) */
   --apricot-hover: #ffc59b; /* a lighter apricot, for hovering a filled button */

@@ -99,6 +99,8 @@ export const pages = [
     path: `/blog/${post.id}`,
     title: `${post.title} — Ahmed Jahin Akif`,
     description: post.intro,
+    // The post's own preview card, when it has one (1200×630 PNG or JPG).
+    image: post.social && { src: post.social, alt: post.cover?.alt || post.title },
   })),
 ];
 
