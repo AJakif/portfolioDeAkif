@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 
-import { blogs, blogEmpty, blogIntro } from '../data/blogs.js';
+import { blogs, blogElsewhere, blogEmpty, blogIntro } from '../data/blogs.js';
 import BlogMeta from '../components/blog/BlogMeta.jsx';
 import ViewHeader from '../components/ui/ViewHeader.jsx';
 import '../components/background/SegmentedNav.css';
@@ -58,6 +58,14 @@ function BlogIndex({ posts }) {
     <>
       <ViewHeader title="Blog">
         <p>{blogIntro}</p>
+        <a
+          className="blog-page__elsewhere"
+          href={blogElsewhere.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {blogElsewhere.label} <span aria-hidden="true">↗</span>
+        </a>
       </ViewHeader>
       {!first && (
         <section className="blog-page__empty">
