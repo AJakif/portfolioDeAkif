@@ -12,7 +12,7 @@ import { playWipeSound } from '../lib/wipeSound.js';
 const WIPE_COVER_MS = 350;
 const WIPE_LEAVE_MS = 1000;
 
-// The first part of the URL: "/work/querio" -> "work", "/" -> "home".
+// The first part of the URL: "/work/guildforge" -> "work", "/" -> "home".
 export const sectionOf = (pathname) => pathname.split('/')[1] || 'home';
 
 /**

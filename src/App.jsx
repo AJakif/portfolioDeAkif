@@ -42,7 +42,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
 
-          {/* /work lists the projects. /work/querio opens a specific story. */}
+          {/* /work lists the projects. /work/guildforge opens a specific story. */}
           <Route path="work" element={<WorkPage />} />
           <Route path="work/:projectId" element={<WorkPage />} />
 

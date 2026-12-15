@@ -149,45 +149,51 @@ export const projects = [
   // },
 
   {
-    id: 'querio',
-    name: 'Querio',
-    kind: 'Open-source data assistant',
+    id: 'guildforge',
+    name: 'GuildForge',
+    kind: 'Open-source agentic game studio',
     short: 'Open source',
-    preview: 'Ask your database a question in plain English. Querio shows you the query it ran so you can check the answer.',
+    preview: 'A game studio made of AI agents, with departments, leads and your final say on the big decisions.',
     summary:
-      'I built Querio so people can ask a database a question in plain English, get an answer, and see the exact query behind it. Reviewers can mark queries they’ve checked so teammates know which ones have been verified.',
+      'I built GuildForge so you can run a small game studio of AI agents. Agents belong to departments, report to a lead and own their deliverables. Major creative, scope and release decisions wait for your approval.',
     contextTitle: 'Why I built it',
     meta: [
       { label: 'Where', value: 'Personal project, MIT license' },
       { label: 'My role', value: 'Creator' },
-      { label: 'Status', value: 'Version 3 in development' },
+      { label: 'Status', value: 'Early development' },
     ],
     problem:
-      'Two people can get different numbers from the same database by counting different things. I wanted the assumptions and the query to be easy to find, especially when an answer gets shared with someone who wasn’t there to ask the original question.',
+      'Most AI tools help with a single piece of game code. I wanted to try a whole studio that plans, designs, builds and tests, where a person still decides what matters and every approval is on record.',
     image: {
-      file: 'querio-answer.png',
-      alt: 'Querio showing an answer marked Unverified and the database query in its Show the work panel',
-      width: 1280,
-      height: 1250,
-      caption: 'An early Querio answer with its verification status and the SQL query behind it.',
+      file: 'blog/guildforge/approval-flow.svg',
+      alt: 'A diagram of how GuildForge routes work: a submitted deliverable goes to its lead, to the owner, or to both, and ends as approved or rejected',
+      width: 600,
+      height: 580,
+      caption: 'How a deliverable gets approved: the lead, you, or both, depending on the work.',
     },
     flow: {
-      title: 'Four agents, one after another',
+      title: 'How work moves through the studio',
       steps: [
-        { name: 'Planner', note: 'Works out what is being asked' },
-        { name: 'SQL Generator', note: 'Writes the query' },
-        { name: 'Validator', note: 'Checks it against guardrails' },
-        { name: 'Aggregator', note: 'Builds the answer and chart' },
+        { name: 'You', note: 'Say what you want, in Claude Code or the terminal' },
+        { name: 'Lead', note: 'Hands the work to the right agent' },
+        { name: 'Agent', note: 'Writes its deliverable' },
+        { name: 'Review', note: 'A lead, never the author, checks it' },
+        { name: 'Approval', note: 'Big decisions wait for you' },
       ],
     },
     built: [
-      'LangGraph orchestrating four Pydantic AI agents, each with its own model setting',
-      'Bring your own API key, or run local models through Ollama',
-      'Answers show the assumptions and the SQL that ran',
-      'Verified queries carry the name of the person who verified them, with four trust states from Verified to Unverified',
+      'One Markdown file per agent, kept in your repo and open to edit',
+      'Departments with leads, from Leadership and Game Design to Engineering, Art, Audio, QA and Security',
+      'Approvals by lead, owner or both, with every decision saved to a log',
+      'Limited permissions for each agent, so it only gets what its job needs',
+      'Agents that ask you questions with a recommended option instead of guessing',
+      'Runs on your existing Claude Code login, with no API key',
     ],
-    stack: ['LangGraph', 'Pydantic AI', 'dbt', 'React', 'Ollama', 'Anthropic', 'OpenAI'],
-    links: [{ label: 'View on GitHub', url: 'https://github.com/AJakif/Querio' }],
+    stack: ['Python', 'Claude Agent SDK', 'Claude Code', 'Click', 'YAML', 'pytest'],
+    links: [
+      { label: 'View on GitHub', url: 'https://github.com/AJakif/GuildForge' },
+      { label: 'Read the blog post', url: 'https://ajakif.dev/blog/building-guildforge' },
+    ],
   },
 
   {
@@ -287,7 +293,7 @@ export const upcomingProjects = [
  * Find one project by its id.
  * Returns `undefined` when no project has that id, so always check the result.
  *
- * Example: getProjectById('querio').name  ->  'Querio'
+ * Example: getProjectById('guildforge').name  ->  'GuildForge'
  */
 export function getProjectById(id) {
   return projects.find((project) => project.id === id);

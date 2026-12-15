@@ -6,7 +6,7 @@
  * This script writes into dist/:
  *
  *   <page>.html   One HTML file per page (work.html, about.html,
- *                 work/querio.html, ...), with the page's content already
+ *                 work/guildforge.html, ...), with the page's content already
  *                 inside, so search engines and AI crawlers can read it
  *                 without running JavaScript. Each file also gets its own
  *                 title, description, canonical URL and preview card tags.

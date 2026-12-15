@@ -6,17 +6,17 @@ export const skillGroups = [
   {
     title: 'AI workflows',
     items: ['LangGraph', 'LangChain', 'Pydantic AI', 'MCP', 'Tool calling', 'Structured output', 'Model switching'],
-    projectIds: ['hire-a-mind', 'querio'],
+    projectIds: ['hire-a-mind', 'guildforge'],
   },
   {
     title: 'Web apps and APIs',
     items: ['React', 'TypeScript', 'Angular', '.NET Core', 'C#', 'Python', 'FastAPI', 'Authentication'],
-    projectIds: ['hire-a-mind', 'elx', 'querio'],
+    projectIds: ['hire-a-mind', 'elx', 'guildforge'],
   },
   {
     title: 'Data and search',
     items: ['PostgreSQL', 'MongoDB', 'Redis', 'dbt', 'pgvector', 'ChromaDB', 'Search and retrieval'],
-    projectIds: ['elx', 'querio'],
+    projectIds: ['elx'],
   },
   {
     title: 'Cloud and DevOps',
@@ -26,7 +26,7 @@ export const skillGroups = [
   {
     title: 'Testing AI answers',
     items: ['Scoring guides', 'Query validation', 'Human review', 'Audit trails', 'Model evaluation', 'pytest'],
-    projectIds: ['hire-a-mind', 'querio'],
+    projectIds: ['hire-a-mind'],
   },
   {
     title: 'Speech and on-device AI',
