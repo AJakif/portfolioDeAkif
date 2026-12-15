@@ -27,7 +27,7 @@ export const profileRows = [
 
 /** "Rules I build by" cards. */
 export const rules = [
-  { title: 'Show where an answer came from', text: 'In Querio, I show the database query with the answer so anyone reviewing it can see what got counted.' },
+  { title: 'Show where an answer came from', text: 'In GuildForge, every approval is saved to a log, so anyone reviewing the work can see who decided what.' },
   { title: 'Stop if a check fails', text: 'If a required check fails, I stop that step so someone can look into it.' },
   {
     title: 'Decide what counts as a pass',

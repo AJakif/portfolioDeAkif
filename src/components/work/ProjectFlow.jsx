@@ -1,7 +1,7 @@
 import './ProjectFlow.css';
 
 /**
- * ProjectFlow — a row of numbered steps (for example Querio's four agents).
+ * ProjectFlow — a row of numbered steps (for example GuildForge's departments).
  *
  * @param {{ name: string, note?: string }[]} steps
  *        The steps, in order. `note` is optional small text under the name.

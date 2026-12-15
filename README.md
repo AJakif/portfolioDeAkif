@@ -228,5 +228,5 @@ the `alt` text in `src/data/profile.js` → `photo`.
 Every push to `main` builds the site and publishes it to GitHub Pages
 (`.github/workflows/deploy.yml`). The custom domain is set in `public/CNAME`.
 
-URLs are clean paths (`ajakif.dev/work/querio`). The build writes an HTML file for
+URLs are clean paths (`ajakif.dev/work/guildforge`). The build writes an HTML file for
 each page, and `public/404.html` sends any other address back to the app.
