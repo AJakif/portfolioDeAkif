@@ -10,7 +10,10 @@
       "ClaudeInChromeDomain(localhost:4321)",
       "ClaudeInChromeDomain(localhost:4317)",
       "ClaudeInChromeDomain(127.0.0.1:4318)",
-      "ClaudeInChromeDomain(localhost:5173)"
+      "ClaudeInChromeDomain(localhost:5173)",
+      "ClaudeInChromeDomain(localhost:5199)",
+      "ClaudeInChromeDomain(localhost:4187)",
+      "ClaudeInChromeDomain(medium.com)"
     ]
   }
 }
